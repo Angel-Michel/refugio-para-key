@@ -2,34 +2,40 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Para Key | Lluvia, Café y Flores Únicas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-night: #0b1120;
-      --bg-card: rgba(17, 25, 46, 0.78);
-      --border-glass: rgba(196, 181, 253, 0.22);
-      --text-main: #f1f5f9;
-      --text-muted: #cbd5e1;
-      --accent-gold: #fbbf24;
+      --bg-deep: #070b14;
+      --bg-mid: #0f172a;
+      --card-bg: rgba(15, 23, 42, 0.76);
+      --card-border: rgba(196, 181, 253, 0.2);
+      --text-main: #f8fafc;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
       --accent-lavender: #c4b5fd;
+      --accent-gold: #fbbf24;
       --accent-teal: #5eead4;
-      --hershey-cream: #f8fafc;
-      --hershey-cookie: #334155;
+      --accent-rose-free: #38bdf8;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at 20% 20%, #1e293b 0%, #0b1120 65%, #060913 100%);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1e293b 0%, #0b1120 55%, #050811 100%);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
@@ -48,141 +54,266 @@
     .container {
       position: relative;
       z-index: 1;
+      width: 100%;
       max-width: 960px;
       margin: 0 auto;
-      padding: 2.5rem 1.25rem 5rem;
+      padding: 2rem 1rem 6rem;
     }
 
+    /* Header */
     header {
       text-align: center;
-      margin-bottom: 2.5rem;
-      animation: fadeInDown 1s ease;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.9s ease both;
     }
 
-    .badge {
+    .pill-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.4rem 1rem;
+      padding: 0.45rem 1rem;
       border-radius: 999px;
-      background: rgba(196, 181, 253, 0.12);
-      border: 1px solid var(--border-glass);
+      background: rgba(196, 181, 253, 0.1);
+      border: 1px solid var(--card-border);
       color: var(--accent-lavender);
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
       margin-bottom: 1rem;
     }
 
     h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.3rem, 7vw, 3.9rem);
       font-weight: 700;
-      line-height: 1.15;
-      color: #fff;
-      text-shadow: 0 4px 24px rgba(196, 181, 253, 0.25);
+      line-height: 1.1;
+      color: #ffffff;
+      text-shadow: 0 6px 28px rgba(196, 181, 253, 0.25);
     }
 
     .subtitle {
-      max-width: 620px;
-      margin: 0.85rem auto 1.5rem;
-      color: var(--text-muted);
-      font-size: 1rem;
+      max-width: 600px;
+      margin: 0.9rem auto 0;
+      color: var(--text-soft);
+      font-size: clamp(0.92rem, 2.8vw, 1.03rem);
+      padding: 0 0.5rem;
     }
 
-    .audio-btn {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(196, 181, 253, 0.2));
+    /* Botón flotante de sonido para móvil */
+    .floating-audio {
+      position: fixed;
+      bottom: 1.15rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.72rem 1.3rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid rgba(251, 191, 36, 0.45);
       color: #fef3c7;
-      padding: 0.65rem 1.35rem;
-      border-radius: 999px;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.25s ease;
-      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
     }
 
-    .audio-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(251, 191, 36, 0.22);
+    .floating-audio:active {
+      transform: translateX(-50%) scale(0.96);
     }
 
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #64748b;
+      transition: background 0.3s ease;
+    }
+
+    .floating-audio.active .pulse-dot {
+      background: var(--accent-gold);
+      box-shadow: 0 0 10px var(--accent-gold);
+      animation: pulse 1.5s infinite;
+    }
+
+    /* Grid principal */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 2rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 22px;
-      padding: 1.65rem;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      transition: border-color 0.3s ease;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(196, 181, 253, 0.45);
+    .card-full {
+      grid-column: 1 / -1;
     }
 
-    .card h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      color: var(--accent-lavender);
-      margin-bottom: 0.5rem;
+    .card-header {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
+      margin-bottom: 0.4rem;
     }
 
-    .card p.hint {
+    .card-header h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.45rem, 4.5vw, 1.75rem);
+      color: var(--accent-lavender);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .hint {
       font-size: 0.85rem;
-      color: #94a3b8;
+      color: var(--text-muted);
       margin-bottom: 1.1rem;
     }
 
-    /* Gato interactivo */
+    /* 1. Ventana Empañada Interactiva */
+    .mist-window {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(148, 163, 184, 0.25);
+      background: linear-gradient(180deg, #0b132b 0%, #1c2541 100%);
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+      touch-action: none;
+      user-select: none;
+    }
+
+    .mist-secret {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.2rem;
+      z-index: 1;
+    }
+
+    .mist-secret span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.3rem, 4.2vw, 1.75rem);
+      color: #fde68a;
+      text-shadow: 0 0 16px rgba(251, 191, 36, 0.45);
+      line-height: 1.3;
+    }
+
+    .mist-secret small {
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--accent-teal);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    #mist-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: grab;
+    }
+
+    .mist-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.7rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-soft);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    /* 2. Gato Interactivo */
     .cat-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
-      border-radius: 16px;
-      background: rgba(15, 23, 42, 0.6);
+      padding: 1.1rem 0.8rem;
+      border-radius: 18px;
+      background: rgba(9, 14, 28, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       cursor: pointer;
       user-select: none;
       position: relative;
+      overflow: hidden;
     }
 
     .cat-svg {
-      width: 140px;
-      height: 120px;
-      transition: transform 0.25s ease;
+      width: 155px;
+      height: 130px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .cat-stage:active .cat-svg {
-      transform: scale(0.95);
+    .cat-stage.petting .cat-svg {
+      transform: scale(1.05);
+    }
+
+    .cat-tail {
+      transform-origin: 145px 125px;
+      animation: tailWag 3.2s ease-in-out infinite alternate;
+    }
+
+    .cat-stage.petting .cat-tail {
+      animation-duration: 0.6s;
     }
 
     .cat-bubble {
-      margin-top: 0.85rem;
+      margin-top: 0.75rem;
       text-align: center;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: #fde68a;
-      min-height: 2.8em;
+      min-height: 3.1em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.5rem;
     }
 
-    /* Mesa de antojos */
+    .floating-heart {
+      position: absolute;
+      pointer-events: none;
+      animation: floatHeart 1.1s ease-out forwards;
+    }
+
+    /* 3. Mesa de Antojos */
     .treats-list {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.75rem;
     }
 
     .treat-item {
@@ -190,87 +321,74 @@
       align-items: center;
       gap: 0.9rem;
       padding: 0.85rem 1rem;
-      border-radius: 14px;
-      background: rgba(30, 41, 59, 0.65);
+      border-radius: 16px;
+      background: rgba(30, 41, 59, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.08);
       cursor: pointer;
       transition: all 0.25s ease;
       text-align: left;
       color: var(--text-main);
       font-family: inherit;
+      width: 100%;
     }
 
-    .treat-item:hover {
+    .treat-item:hover, .treat-item.active {
       background: rgba(51, 65, 85, 0.75);
       border-color: var(--accent-gold);
+      transform: translateX(3px);
     }
 
-    .hershey-icon {
-      width: 42px;
-      height: 28px;
-      border-radius: 6px;
-      background: var(--hershey-cream);
-      position: relative;
-      flex-shrink: 0;
-      box-shadow: inset 0 -2px 0 #cbd5e1;
-      overflow: hidden;
-    }
-
-    .hershey-icon::before {
-      content: '';
-      position: absolute;
-      width: 5px;
-      height: 5px;
-      background: var(--hershey-cookie);
-      border-radius: 50%;
-      top: 6px;
-      left: 8px;
-      box-shadow: 12px 3px 0 var(--hershey-cookie), 22px -2px 0 var(--hershey-cookie),
-                  6px 12px 0 var(--hershey-cookie), 19px 11px 0 var(--hershey-cookie);
-    }
-
-    .treat-emoji {
-      font-size: 1.7rem;
-      width: 42px;
-      text-align: center;
+    .treat-svg-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
     .treat-info strong {
       display: block;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: #fff;
     }
 
     .treat-info span {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
+    .steam-line {
+      animation: steamRise 2.2s ease-in-out infinite;
+    }
+    .steam-line:nth-child(2) {
+      animation-delay: 0.7s;
+    }
+
     .treat-reveal {
-      margin-top: 0.9rem;
-      padding: 0.85rem;
-      border-radius: 12px;
-      background: rgba(251, 191, 36, 0.1);
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: rgba(251, 191, 36, 0.09);
       border-left: 3px solid var(--accent-gold);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #fef3c7;
       display: none;
+      animation: fadeUp 0.35s ease;
     }
 
-    /* Jardín sin rosas */
-    .garden-card {
-      grid-column: 1 / -1;
-    }
-
+    /* 4. Jardín Nocturno Sin Rosas */
     .garden-canvas-area {
       position: relative;
       height: 230px;
-      border-radius: 16px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.5) 0%, rgba(17, 34, 38, 0.85) 100%);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(11, 19, 36, 0.65) 0%, rgba(16, 36, 38, 0.9) 100%);
       border: 1px dashed rgba(94, 234, 212, 0.35);
       overflow: hidden;
       cursor: crosshair;
+      touch-action: manipulation;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -279,151 +397,316 @@
     .garden-placeholder {
       pointer-events: none;
       text-align: center;
-      color: #94a3b8;
-      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
       padding: 1rem;
+      max-width: 320px;
     }
 
     .flower-node {
       position: absolute;
-      bottom: 10px;
+      bottom: 0;
+      transform-origin: bottom center;
       transform: translateX(-50%) scale(0);
       animation: bloom 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       pointer-events: none;
-      text-align: center;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+    }
+
+    .flower-sway {
+      transform-origin: bottom center;
+      animation: sway 3.8s ease-in-out infinite alternate;
     }
 
     .flower-note {
-      margin-top: 0.9rem;
+      margin-top: 0.85rem;
       text-align: center;
       font-style: italic;
       color: var(--accent-teal);
       min-height: 1.6em;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
-    /* Carta del alma */
+    /* 5. Carta y Promesa Interactiva */
     .letter-card {
-      background: linear-gradient(145deg, rgba(24, 33, 58, 0.9), rgba(15, 23, 42, 0.92));
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: linear-gradient(155deg, rgba(22, 31, 56, 0.92), rgba(11, 17, 32, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.32);
       border-radius: 24px;
-      padding: 2.2rem;
-      margin-bottom: 2rem;
-      position: relative;
+      padding: 1.85rem 1.5rem;
+      margin-bottom: 1.5rem;
     }
 
     .letter-card h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.65rem, 5vw, 2.15rem);
       color: #fde68a;
       margin-bottom: 1rem;
     }
 
     .letter-body p {
-      margin-bottom: 1.1rem;
-      font-size: 1.03rem;
-      color: #f8fafc;
+      margin-bottom: 1.05rem;
+      font-size: 0.98rem;
+      color: var(--text-soft);
     }
 
-    .letter-highlight {
-      padding: 1.1rem 1.3rem;
-      border-radius: 14px;
-      background: rgba(196, 181, 253, 0.1);
-      border-left: 3px solid var(--accent-lavender);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      font-style: italic;
+    .promise-box {
+      margin: 1.4rem 0;
+      padding: 1.35rem;
+      border-radius: 18px;
+      background: rgba(196, 181, 253, 0.08);
+      border: 1px solid rgba(196, 181, 253, 0.25);
+      text-align: center;
+    }
+
+    .hold-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--accent-lavender);
       color: #fff;
-      margin: 1.3rem 0;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .hold-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hold-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(196, 181, 253, 0.35), rgba(251, 191, 36, 0.4));
+      z-index: 0;
+      transition: width 0.08s linear;
+    }
+
+    .hold-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .promise-revealed {
+      display: none;
+      margin-top: 1rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.28rem, 4.3vw, 1.55rem);
+      font-style: italic;
+      color: #ffffff;
+      line-height: 1.45;
+      animation: fadeUp 0.6s ease;
     }
 
     /* Frasco de detalles espontáneos */
     .jar-section {
+      margin-top: 1.5rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       text-align: center;
     }
 
     .jar-btn {
-      background: linear-gradient(135deg, #c4b5fd, #818cf8);
-      color: #0f172a;
+      background: linear-gradient(135deg, #c4b5fd, #93c5fd);
+      color: #090d16;
       border: none;
-      padding: 0.85rem 1.7rem;
+      padding: 0.85rem 1.5rem;
       border-radius: 999px;
+      font-family: inherit;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px rgba(147, 197, 253, 0.25);
+      transition: transform 0.2s ease;
     }
 
-    .jar-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(129, 140, 248, 0.4);
+    .jar-btn:active {
+      transform: scale(0.96);
     }
 
     .jar-paper {
       max-width: 560px;
-      margin: 1.2rem auto 0;
-      padding: 1.15rem 1.4rem;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 0.98rem;
-      color: #e2e8f0;
-      min-height: 3.6em;
+      margin: 1rem auto 0;
+      padding: 1.1rem 1.25rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.94rem;
+      color: #f1f5f9;
+      min-height: 3.8em;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    /* Responsividad Móvil */
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+      }
+
+      .container {
+        padding: 1.5rem 0.9rem 5.5rem;
+      }
+
+      .card {
+        padding: 1.25rem;
+        border-radius: 20px;
+      }
+
+      .mist-window {
+        height: 170px;
+      }
+
+      .garden-canvas-area {
+        height: 205px;
+      }
     }
 
     @keyframes bloom {
       to { transform: translateX(-50%) scale(1); }
     }
 
-    @keyframes fadeInDown {
-      from { opacity: 0; transform: translateY(-16px); }
+    @keyframes sway {
+      0% { transform: rotate(-2.5deg); }
+      100% { transform: rotate(2.5deg); }
+    }
+
+    @keyframes tailWag {
+      0% { transform: rotate(-6deg); }
+      100% { transform: rotate(10deg); }
+    }
+
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(4px); }
+      50% { opacity: 0.85; }
+      100% { opacity: 0; transform: translateY(-7px); }
+    }
+
+    @keyframes floatHeart {
+      0% { opacity: 1; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-55px) scale(1.2); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
     }
   </style>
 </head>
 <body>
   <canvas id="rain-canvas"></canvas>
 
+  <!-- Botón flotante accesible con el pulgar -->
+  <button class="floating-audio" id="toggle-rain-audio" aria-label="Alternar sonido de lluvia">
+    <span class="pulse-dot"></span>
+    <span id="audio-label">Encender lluvia y ronroneo</span>
+  </button>
+
   <main class="container">
     <header>
-      <div class="badge">🌧️ Tarde fría • Cero clichés • 100% para ti</div>
+      <div class="pill-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/>
+          <path d="M16 14v6M8 14v6M12 16v6"/>
+        </svg>
+        Tarde fría • Cero clichés • 100% para ti
+      </div>
       <h1>Un Rincón Único para Key</h1>
       <p class="subtitle">
         Porque tú no sigues moldes ni modas repetidas, este lugar tampoco. Aquí no hay rosas ordinarias: hay lluvia tranquila, café caliente, un gato que ronronea y todo lo que siento por ti.
       </p>
-      <button class="audio-btn" id="toggle-rain-audio">🎧 Encender sonido de lluvia suave</button>
     </header>
 
     <section class="grid">
-      <!-- Gato en la ventana -->
+      <!-- 1. Ventana empañada interactiva -->
+      <article class="card card-full">
+        <div class="card-header">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <line x1="12" y1="3" x2="12" y2="21"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+          </svg>
+          <h2>Cristal Empañado por el Frío</h2>
+        </div>
+        <p class="hint">Desliza tu dedo (o el cursor) sobre el vidrio empañado para limpiar el vaho y descubrir lo que dice.</p>
+
+        <div class="mist-window" id="mist-window">
+          <div class="mist-secret">
+            <span>“Mi corazón te ama y mi alma te espera, Key.<br>Jamás pienso dejarte sola.”</span>
+            <small>Escrito en el cristal para ti</small>
+          </div>
+          <canvas id="mist-canvas"></canvas>
+        </div>
+        <div class="mist-controls">
+          <span>Toca y desliza sobre el cristal</span>
+          <button class="mini-btn" id="refog-btn">Volver a empañar</button>
+        </div>
+      </article>
+
+      <!-- 2. Gato en la ventana -->
       <article class="card">
-        <h2>🐾 Guardián de la Ventana</h2>
-        <p class="hint">Haz clic sobre el gatito para acariciarlo mientras cae la lluvia.</p>
+        <div class="card-header">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2">
+            <path d="M12 5c-3.5 0-6 2.5-6 6v5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-5c0-3.5-2.5-6-6-6Z"/>
+            <path d="M6 8 4 3l4 2M18 8l2-5-4 2"/>
+          </svg>
+          <h2>Guardián de la Ventana</h2>
+        </div>
+        <p class="hint">Toca al gatito para acariciarlo y escucharlo ronronear.</p>
+
         <div class="cat-stage" id="cat-stage" title="Acariciar gatito">
-          <svg class="cat-svg" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Cola -->
-            <path d="M145 125 C175 120, 180 85, 160 75" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+          <svg class="cat-svg" id="cat-svg" viewBox="0 0 200 160" fill="none">
+            <!-- Cola animada -->
+            <path class="cat-tail" d="M145 125 C175 120, 182 82, 160 72" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
             <!-- Cuerpo -->
-            <ellipse cx="105" cy="115" rx="48" ry="32" fill="#334155"/>
+            <ellipse cx="105" cy="116" rx="48" ry="32" fill="#334155"/>
             <!-- Cabeza -->
             <circle cx="72" cy="82" r="28" fill="#475569"/>
             <!-- Orejas -->
-            <polygon points="48,66 52,38 70,58" fill="#475569"/>
-            <polygon points="96,66 92,38 74,58" fill="#475569"/>
-            <polygon points="52,63 55,44 67,58" fill="#f472b6" opacity="0.6"/>
-            <polygon points="92,63 89,44 77,58" fill="#f472b6" opacity="0.6"/>
-            <!-- Ojos cerrados felices -->
-            <path id="eye-left" d="M58 80 Q63 74 68 80" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
-            <path id="eye-right" d="M77 80 Q82 74 87 80" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="48,66 52,36 70,58" fill="#475569"/>
+            <polygon points="96,66 92,36 74,58" fill="#475569"/>
+            <polygon points="52,63 55,43 67,58" fill="#f472b6" opacity="0.55"/>
+            <polygon points="92,63 89,43 77,58" fill="#f472b6" opacity="0.55"/>
+
+            <!-- Ojos abiertos (siguen el dedo/cursor) -->
+            <g id="cat-eyes-open">
+              <circle cx="62" cy="80" r="5.5" fill="#fde68a"/>
+              <circle cx="82" cy="80" r="5.5" fill="#fde68a"/>
+              <circle id="pupil-left" cx="62" cy="80" r="2.6" fill="#0f172a"/>
+              <circle id="pupil-right" cx="82" cy="80" r="2.6" fill="#0f172a"/>
+            </g>
+
+            <!-- Ojos cerrados felices (al acariciar) -->
+            <g id="cat-eyes-happy" style="display: none;">
+              <path d="M56 80 Q62 73 68 80" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+              <path d="M76 80 Q82 73 88 80" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
             <!-- Nariz y bigotes -->
-            <polygon points="70,87 75,87 72.5,91" fill="#f472b6"/>
-            <line x1="36" y1="84" x2="54" y2="86" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="36" y1="91" x2="54" y2="90" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="91" y1="86" x2="109" y2="84" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="91" y1="90" x2="109" y2="91" stroke="#cbd5e1" stroke-width="1.5"/>
+            <polygon points="69.5,87 74.5,87 72,91" fill="#f472b6"/>
+            <line x1="35" y1="84" x2="53" y2="86" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="35" y1="91" x2="53" y2="90" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="91" y1="86" x2="109" y2="84" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="91" y1="90" x2="109" y2="91" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
           <div class="cat-bubble" id="cat-bubble">
             *Prrr...* Estoy esperando contigo a que disfrutes este día lluvioso, Key.
@@ -431,29 +714,72 @@
         </div>
       </article>
 
-      <!-- Antojos favoritos -->
+      <!-- 3. Mesa de antojos ilustrada -->
       <article class="card">
-        <h2>☕ Mesa para Dos en Día Frío</h2>
-        <p class="hint">Toca cada detalle que preparé pensando en lo que más disfrutas.</p>
+        <div class="card-header">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+          </svg>
+          <h2>Mesa para Dos en Día Frío</h2>
+        </div>
+        <p class="hint">Toca cada antojo que preparé pensando en ti.</p>
+
         <div class="treats-list">
+          <!-- Hershey's Blanco con Galleta SVG -->
           <button class="treat-item" data-msg="Un Hershey's blanco con trocitos de galleta: dulce, diferente y con ese toque crujiente que lo hace imposible de confundir con cualquier otro chocolate.">
-            <div class="hershey-icon" aria-hidden="true"></div>
+            <div class="treat-svg-box">
+              <svg width="34" height="24" viewBox="0 0 40 28" fill="none">
+                <rect x="2" y="3" width="36" height="22" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <line x1="14" y1="3" x2="14" y2="25" stroke="#e2e8f0" stroke-width="1.2"/>
+                <line x1="26" y1="3" x2="26" y2="25" stroke="#e2e8f0" stroke-width="1.2"/>
+                <line x1="2" y1="14" x2="38" y2="14" stroke="#e2e8f0" stroke-width="1.2"/>
+                <circle cx="8" cy="8" r="1.8" fill="#334155"/>
+                <circle cx="20" cy="10" r="2" fill="#1e293b"/>
+                <circle cx="31" cy="7" r="1.5" fill="#334155"/>
+                <circle cx="10" cy="19" r="2.1" fill="#1e293b"/>
+                <circle cx="22" cy="20" r="1.6" fill="#334155"/>
+                <circle cx="32" cy="18" r="1.9" fill="#1e293b"/>
+              </svg>
+            </div>
             <div class="treat-info">
               <strong>Hershey's Blanco con Galleta</strong>
               <span>Cookies 'n' Creme recién abierto</span>
             </div>
           </button>
 
+          <!-- Café Caliente SVG -->
           <button class="treat-item" data-msg="Una taza de café bien caliente para quitar el frío de las manos mientras escuchamos caer la lluvia sin ninguna prisa.">
-            <div class="treat-emoji">☕</div>
+            <div class="treat-svg-box">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <path class="steam-line" d="M13 10 Q11 7 13 4" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/>
+                <path class="steam-line" d="M19 10 Q21 7 19 4" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M7 14h18v9a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6v-9Z" fill="#d97706"/>
+                <path d="M25 16h3a3 3 0 0 1 0 6h-3" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="16" cy="14" rx="9" ry="2.2" fill="#78350f"/>
+              </svg>
+            </div>
             <div class="treat-info">
               <strong>Café Caliente</strong>
               <span>Aroma recién hecho para el frío</span>
             </div>
           </button>
 
+          <!-- Cheesecake SVG -->
           <button class="treat-item" data-msg="Una rebanada suave de cheesecake, porque los pequeños antojos saben mejor cuando alguien los piensa especialmente para ti.">
-            <div class="treat-emoji">🍰</div>
+            <div class="treat-svg-box">
+              <svg width="34" height="30" viewBox="0 0 38 32" fill="none">
+                <!-- Base de galleta -->
+                <polygon points="5,24 33,24 33,28 5,28" fill="#b45309"/>
+                <!-- Cuerpo cremoso -->
+                <polygon points="5,15 33,15 33,24 5,24" fill="#fef3c7"/>
+                <!-- Cubierta superior -->
+                <polygon points="5,15 24,7 33,15" fill="#fde68a"/>
+                <!-- Fruto rojo arriba -->
+                <circle cx="21" cy="11" r="3.2" fill="#fb7185"/>
+                <path d="M21 8 Q23 5 25 6" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
             <div class="treat-info">
               <strong>Cheesecake</strong>
               <span>Suave, cremoso y sin pretextos</span>
@@ -463,36 +789,51 @@
         <div class="treat-reveal" id="treat-reveal"></div>
       </article>
 
-      <!-- Jardín sin rosas -->
-      <article class="card garden-card">
-        <h2>🌿 Jardín Fuera de lo Común (Cero Rosas Permitidas)</h2>
-        <p class="hint">Haz clic en cualquier parte de la tierra húmeda para hacer brotar lirios azules, lavanda, nomeolvides y campanillas de lluvia.</p>
+      <!-- 4. Jardín sin rosas (SVG personalizados) -->
+      <article class="card card-full">
+        <div class="card-header">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2">
+            <path d="M12 22V12"/>
+            <path d="M12 12C12 7 7 4 3 6c0 4 3 7 9 6Z"/>
+            <path d="M12 15c0-5 5-8 9-6 0 4-3 7-9 6Z"/>
+          </svg>
+          <h2>Jardín Fuera de lo Común (Cero Rosas Permitidas)</h2>
+        </div>
+        <p class="hint">Toca cualquier parte de la tierra húmeda para hacer brotar lirios azules, lavanda, nomeolvides y campanillas de lluvia.</p>
         <div class="garden-canvas-area" id="garden-area">
           <div class="garden-placeholder" id="garden-placeholder">
-            ✨ Toca aquí para plantar flores tan auténticas y únicas como tú ✨
+            Toca aquí para plantar flores tan auténticas y únicas como tú
           </div>
         </div>
         <div class="flower-note" id="flower-note"></div>
       </article>
     </section>
 
-    <!-- Carta central -->
+    <!-- 5. Carta central con promesa interactiva -->
     <section class="letter-card">
-      <h2>💌 Lo que mi corazón y mi alma quieren decirte, Key</h2>
+      <h2>Lo que mi corazón y mi alma quieren decirte, Key</h2>
       <div class="letter-body">
         <p>
           No necesito una fecha marcada en el calendario ni seguir lo que todo el mundo hace para recordarte lo extraordinaria, importante y valiosa que eres para mí. Me encanta que seas auténtica, que no te conformes con lo común y que tengas tu propia esencia en cada pequeño detalle.
         </p>
-        <div class="letter-highlight">
-          “Te amo con todo mi corazón, Key. Jamás pienso dejarte sola —ni hoy, ni en los días fríos, ni nunca—; siempre voy a estar contigo. Mi corazón te ama profundamente y mi alma te espera con calma, con fuerza y con todo lo que soy.”
+
+        <div class="promise-box">
+          <button class="hold-btn" id="hold-promise-btn">
+            <div class="hold-progress" id="hold-progress"></div>
+            <span>Mantén presionado aquí para abrir mi promesa</span>
+          </button>
+          <div class="promise-revealed" id="promise-revealed">
+            “Te amo con todo mi corazón, Key. Jamás pienso dejarte sola —ni hoy, ni en los días fríos, ni nunca—; siempre voy a estar contigo. Mi corazón te ama profundamente y mi alma te espera con calma, con fuerza y con todo lo que soy.”
+          </div>
         </div>
+
         <p>
           Cuando el día esté nublado, cuando haga frío o simplemente cuando quieras sentirte acompañada sin necesidad de explicar nada, recuerda que aquí estoy: para escucharte, para cuidarte con pequeños detalles y para elegirte siempre, a nuestra propia manera.
         </p>
       </div>
 
       <div class="jar-section">
-        <button class="jar-btn" id="jar-btn">✨ Sacar un recordatorio bonito sin motivo</button>
+        <button class="jar-btn" id="jar-btn">Sacar un recordatorio bonito sin motivo</button>
         <div class="jar-paper" id="jar-paper">
           Presiona el botón cada vez que quieras leer algo bonito solo porque sí.
         </div>
@@ -501,122 +842,365 @@
   </main>
 
   <script>
-    // 1. Lluvia animada en Canvas
-    const canvas = document.getElementById('rain-canvas');
-    const ctx = canvas.getContext('2d');
+    // ==========================================
+    // 1. LLUVIA ANIMADA EN CANVAS
+    // ==========================================
+    const rainCanvas = document.getElementById('rain-canvas');
+    const rainCtx = rainCanvas.getContext('2d');
     let drops = [];
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+    function resizeRain() {
+      rainCanvas.width = window.innerWidth;
+      rainCanvas.height = window.innerHeight;
     }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    window.addEventListener('resize', resizeRain);
+    resizeRain();
 
-    for (let i = 0; i < 130; i++) {
+    const dropCount = window.innerWidth < 600 ? 75 : 130;
+    for (let i = 0; i < dropCount; i++) {
       drops.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        len: Math.random() * 18 + 10,
-        speed: Math.random() * 5 + 4,
-        opacity: Math.random() * 0.35 + 0.1
+        x: Math.random() * rainCanvas.width,
+        y: Math.random() * rainCanvas.height,
+        len: Math.random() * 16 + 10,
+        speed: Math.random() * 4.5 + 4,
+        opacity: Math.random() * 0.32 + 0.1
       });
     }
 
     function drawRain() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = 'rgba(196, 181, 253, 0.35)';
-      ctx.lineWidth = 1.1;
+      rainCtx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+      rainCtx.strokeStyle = 'rgba(196, 181, 253, 0.35)';
+      rainCtx.lineWidth = 1.1;
 
       for (const d of drops) {
-        ctx.globalAlpha = d.opacity;
-        ctx.beginPath();
-        ctx.moveTo(d.x, d.y);
-        ctx.lineTo(d.x - 2.5, d.y + d.len);
-        ctx.stroke();
+        rainCtx.globalAlpha = d.opacity;
+        rainCtx.beginPath();
+        rainCtx.moveTo(d.x, d.y);
+        rainCtx.lineTo(d.x - 2, d.y + d.len);
+        rainCtx.stroke();
 
         d.y += d.speed;
-        d.x -= 0.6;
-        if (d.y > canvas.height) {
+        d.x -= 0.5;
+        if (d.y > rainCanvas.height) {
           d.y = -20;
-          d.x = Math.random() * canvas.width;
+          d.x = Math.random() * rainCanvas.width;
         }
       }
       requestAnimationFrame(drawRain);
     }
     drawRain();
 
-    // 2. Audio procedural de lluvia suave (Web Audio API)
+    // ==========================================
+    // 2. VENTANA EMPAÑADA INTERACTIVA (TOUCH & MOUSE)
+    // ==========================================
+    const mistCanvas = document.getElementById('mist-canvas');
+    const mistCtx = mistCanvas.getContext('2d');
+    const mistWindow = document.getElementById('mist-window');
+    let isWiping = false;
+
+    function fogUpWindow() {
+      const rect = mistWindow.getBoundingClientRect();
+      mistCanvas.width = rect.width;
+      mistCanvas.height = rect.height;
+
+      mistCtx.globalCompositeOperation = 'source-over';
+      const grad = mistCtx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, 'rgba(203, 213, 225, 0.88)');
+      grad.addColorStop(0.5, 'rgba(148, 163, 184, 0.84)');
+      grad.addColorStop(1, 'rgba(203, 213, 225, 0.9)');
+      mistCtx.fillStyle = grad;
+      mistCtx.fillRect(0, 0, rect.width, rect.height);
+
+      // Pequeñas gotas de condensación
+      mistCtx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+      for (let i = 0; i < 45; i++) {
+        mistCtx.beginPath();
+        mistCtx.arc(
+          Math.random() * rect.width,
+          Math.random() * rect.height,
+          Math.random() * 2.2 + 0.8,
+          0,
+          Math.PI * 2
+        );
+        mistCtx.fill();
+      }
+    }
+
+    function wipeMist(clientX, clientY) {
+      const rect = mistCanvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      mistCtx.globalCompositeOperation = 'destination-out';
+      const brush = mistCtx.createRadialGradient(x, y, 4, x, y, 28);
+      brush.addColorStop(0, 'rgba(0,0,0,1)');
+      brush.addColorStop(1, 'rgba(0,0,0,0)');
+      mistCtx.fillStyle = brush;
+      mistCtx.beginPath();
+      mistCtx.arc(x, y, 28, 0, Math.PI * 2);
+      mistCtx.fill();
+    }
+
+    mistCanvas.addEventListener('pointerdown', (e) => {
+      isWiping = true;
+      wipeMist(e.clientX, e.clientY);
+    });
+    mistCanvas.addEventListener('pointermove', (e) => {
+      if (!isWiping) return;
+      wipeMist(e.clientX, e.clientY);
+    });
+    window.addEventListener('pointerup', () => { isWiping = false; });
+    document.getElementById('refog-btn').addEventListener('click', fogUpWindow);
+    window.addEventListener('resize', fogUpWindow);
+    fogUpWindow();
+
+    // ==========================================
+    // 3. AUDIO AMBIENTAL DE LLUVIA Y RONRONEO
+    // ==========================================
     let audioCtx = null;
     let rainNode = null;
-    let isPlaying = false;
+    let isAudioOn = false;
     const audioBtn = document.getElementById('toggle-rain-audio');
+    const audioLabel = document.getElementById('audio-label');
+
+    function startRainSound() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const bufferSize = 2 * audioCtx.sampleRate;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        output[i] = (lastOut + (0.02 * white)) / 1.02;
+        lastOut = output[i];
+        output[i] *= 0.32;
+      }
+      rainNode = audioCtx.createBufferSource();
+      rainNode.buffer = noiseBuffer;
+      rainNode.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 620;
+
+      rainNode.connect(filter);
+      filter.connect(audioCtx.destination);
+      rainNode.start(0);
+
+      isAudioOn = true;
+      audioBtn.classList.add('active');
+      audioLabel.textContent = 'Pausar sonido de lluvia';
+    }
+
+    function stopRainSound() {
+      if (rainNode) {
+        try { rainNode.stop(); } catch (e) {}
+        rainNode = null;
+      }
+      isAudioOn = false;
+      audioBtn.classList.remove('active');
+      audioLabel.textContent = 'Encender lluvia y ronroneo';
+    }
 
     audioBtn.addEventListener('click', () => {
-      if (!isPlaying) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const bufferSize = 2 * audioCtx.sampleRate;
-        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const output = noiseBuffer.getChannelData(0);
-        let lastOut = 0.0;
-        for (let i = 0; i < bufferSize; i++) {
-          const white = Math.random() * 2 - 1;
-          output[i] = (lastOut + (0.02 * white)) / 1.02;
-          lastOut = output[i];
-          output[i] *= 0.35;
-        }
-        rainNode = audioCtx.createBufferSource();
-        rainNode.buffer = noiseBuffer;
-        rainNode.loop = true;
-
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 650;
-
-        rainNode.connect(filter);
-        filter.connect(audioCtx.destination);
-        rainNode.start(0);
-
-        isPlaying = true;
-        audioBtn.textContent = '🔇 Pausar sonido de lluvia';
-      } else {
-        if (rainNode) rainNode.stop();
-        if (audioCtx) audioCtx.close();
-        isPlaying = false;
-        audioBtn.textContent = '🎧 Encender sonido de lluvia suave';
-      }
+      if (!isAudioOn) startRainSound();
+      else stopRainSound();
     });
 
-    // 3. Gato interactivo
+    function playCatPurr() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      const mainGain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(28, now);
+
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(24, now);
+      lfoGain.gain.setValueAtTime(14, now);
+
+      mainGain.gain.setValueAtTime(0.001, now);
+      mainGain.gain.exponentialRampToValueAtTime(0.14, now + 0.15);
+      mainGain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+      osc.connect(mainGain);
+      mainGain.connect(audioCtx.destination);
+
+      osc.start(now);
+      lfo.start(now);
+      osc.stop(now + 1.25);
+      lfo.stop(now + 1.25);
+    }
+
+    // ==========================================
+    // 4. GATO INTERACTIVO (OJOS + RONRONEO)
+    // ==========================================
+    const catStage = document.getElementById('cat-stage');
+    const pupilLeft = document.getElementById('pupil-left');
+    const pupilRight = document.getElementById('pupil-right');
+    const eyesOpen = document.getElementById('cat-eyes-open');
+    const eyesHappy = document.getElementById('cat-eyes-happy');
+    const catBubble = document.getElementById('cat-bubble');
+
     const catMessages = [
       "*Prrrr...* Dice que nunca te va a faltar compañía en los días fríos.",
-      "Miau 🐾: Eres lo más bonito y único que llegó a su vida.",
+      "Miau: Eres lo más bonito y auténtico que llegó a su vida.",
       "*Ronroneo intenso* Nadie te ama con tanta fuerza y sinceridad.",
-      "🐾 Recordatorio felino: jamás vas a estar sola."
+      "Recordatorio felino: jamás vas a estar sola, Key."
     ];
     let catIdx = 0;
-    document.getElementById('cat-stage').addEventListener('click', () => {
+    let petTimeout = null;
+
+    function moveCatEyes(clientX, clientY) {
+      const rect = catStage.getBoundingClientRect();
+      const dx = Math.max(-2.2, Math.min(2.2, (clientX - (rect.left + rect.width / 2)) / 60));
+      const dy = Math.max(-2.2, Math.min(2.2, (clientY - (rect.top + rect.height / 2)) / 60));
+      pupilLeft.setAttribute('cx', 62 + dx);
+      pupilLeft.setAttribute('cy', 80 + dy);
+      pupilRight.setAttribute('cx', 82 + dx);
+      pupilRight.setAttribute('cy', 80 + dy);
+    }
+
+    window.addEventListener('pointermove', (e) => moveCatEyes(e.clientX, e.clientY));
+
+    catStage.addEventListener('click', (e) => {
       catIdx = (catIdx + 1) % catMessages.length;
-      document.getElementById('cat-bubble').textContent = catMessages[catIdx];
+      catBubble.textContent = catMessages[catIdx];
+
+      eyesOpen.style.display = 'none';
+      eyesHappy.style.display = 'block';
+      catStage.classList.add('petting');
+
+      playCatPurr();
+      if (navigator.vibrate) navigator.vibrate([35, 45, 35]);
+
+      // Corazón SVG flotante
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      const rect = catStage.getBoundingClientRect();
+      heart.style.left = `${(e.clientX || rect.left + rect.width / 2) - rect.left}px`;
+      heart.style.top = `${(e.clientY || rect.top + 60) - rect.top}px`;
+      heart.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="#f472b6"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+      catStage.appendChild(heart);
+      setTimeout(() => heart.remove(), 1100);
+
+      clearTimeout(petTimeout);
+      petTimeout = setTimeout(() => {
+        eyesOpen.style.display = 'block';
+        eyesHappy.style.display = 'none';
+        catStage.classList.remove('petting');
+      }, 1400);
     });
 
-    // 4. Mesa de antojos
+    // ==========================================
+    // 5. MESA DE ANTOJOS
+    // ==========================================
     const revealBox = document.getElementById('treat-reveal');
-    document.querySelectorAll('.treat-item').forEach(btn => {
+    const treatButtons = document.querySelectorAll('.treat-item');
+    treatButtons.forEach(btn => {
       btn.addEventListener('click', () => {
+        treatButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
         revealBox.style.display = 'block';
         revealBox.textContent = btn.getAttribute('data-msg');
       });
     });
 
-    // 5. Jardín sin rosas
+    // ==========================================
+    // 6. JARDÍN SIN ROSAS (FLORES SVG ÚNICAS)
+    // ==========================================
     const uniqueFlowers = [
-      { icon: '🪻', name: 'Lavanda silvestre', note: 'Para traer calma en medio de cualquier tormenta.' },
-      { icon: '🪷', name: 'Lirio azul nocturno', note: 'Elegante y fuera de todo estándar, exactamente como tú.' },
-      { icon: '💠', name: 'Nomeolvides', note: 'Porque cada detalle tuyo se queda grabado en mi alma.' },
-      { icon: '🎐', name: 'Campanilla de lluvia', note: 'Florece cuando el cielo está nublado y hace frío.' },
-      { icon: '🌼', name: 'Margarita de medianoche', note: 'Sencilla, luminosa y sin necesidad de aparentar nada.' }
+      {
+        name: 'Lavanda silvestre',
+        note: 'Para traer calma en medio de cualquier tormenta.',
+        svg: `<svg width="54" height="120" viewBox="0 0 60 130" fill="none">
+          <path d="M30 130 Q28 80 30 22" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M30 115 Q16 102 14 88 Q24 98 30 110" fill="#10b981"/>
+          <path d="M30 110 Q44 96 46 82 Q36 93 30 105" fill="#059669"/>
+          <ellipse cx="30" cy="18" rx="4.5" ry="6" fill="#ddd6fe"/>
+          <ellipse cx="24" cy="28" rx="5" ry="4" transform="rotate(-20 24 28)" fill="#c4b5fd"/>
+          <ellipse cx="36" cy="30" rx="5" ry="4" transform="rotate(20 36 30)" fill="#a78bfa"/>
+          <ellipse cx="23" cy="41" rx="5.5" ry="4.2" transform="rotate(-20 23 41)" fill="#a78bfa"/>
+          <ellipse cx="37" cy="43" rx="5.5" ry="4.2" transform="rotate(20 37 43)" fill="#8b5cf6"/>
+          <ellipse cx="24" cy="54" rx="5" ry="4" transform="rotate(-15 24 54)" fill="#8b5cf6"/>
+          <ellipse cx="36" cy="56" rx="5" ry="4" transform="rotate(15 36 56)" fill="#7c3aed"/>
+        </svg>`
+      },
+      {
+        name: 'Lirio azul nocturno',
+        note: 'Elegante y fuera de todo estándar, exactamente como tú.',
+        svg: `<svg width="62" height="125" viewBox="0 0 70 135" fill="none">
+          <path d="M35 135 Q37 90 35 45" stroke="#34d399" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M35 125 Q15 100 12 72 Q26 95 35 115" fill="#10b981"/>
+          <path d="M35 118 Q55 92 58 68 Q44 90 35 108" fill="#059669"/>
+          <ellipse cx="35" cy="24" rx="7" ry="16" fill="#0284c7"/>
+          <ellipse cx="20" cy="48" rx="7" ry="16" transform="rotate(-120 20 48)" fill="#0284c7"/>
+          <ellipse cx="50" cy="48" rx="7" ry="16" transform="rotate(120 50 48)" fill="#0284c7"/>
+          <ellipse cx="21" cy="33" rx="7.5" ry="16" transform="rotate(-55 21 33)" fill="#38bdf8"/>
+          <ellipse cx="49" cy="33" rx="7.5" ry="16" transform="rotate(55 49 33)" fill="#38bdf8"/>
+          <ellipse cx="35" cy="56" rx="7.5" ry="15" fill="#7dd3fc"/>
+          <circle cx="35" cy="41" r="4.5" fill="#fde047"/>
+        </svg>`
+      },
+      {
+        name: 'Nomeolvides',
+        note: 'Porque cada detalle tuyo se queda grabado en mi alma.',
+        svg: `<svg width="62" height="108" viewBox="0 0 70 115" fill="none">
+          <path d="M35 115 L35 55 M35 78 L20 52 M35 72 L50 48" stroke="#34d399" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="28" cy="96" rx="7" ry="3.5" transform="rotate(-30 28 96)" fill="#10b981"/>
+          <ellipse cx="42" cy="90" rx="7" ry="3.5" transform="rotate(30 42 90)" fill="#059669"/>
+          <circle cx="35" cy="40" r="4.2" fill="#7dd3fc"/><circle cx="41" cy="44" r="4.2" fill="#7dd3fc"/><circle cx="39" cy="51" r="4.2" fill="#7dd3fc"/><circle cx="31" cy="51" r="4.2" fill="#7dd3fc"/><circle cx="29" cy="44" r="4.2" fill="#7dd3fc"/><circle cx="35" cy="46" r="2.6" fill="#fde047"/>
+          <circle cx="20" cy="41" r="3.6" fill="#93c5fd"/><circle cx="25" cy="45" r="3.6" fill="#93c5fd"/><circle cx="23" cy="50" r="3.6" fill="#93c5fd"/><circle cx="17" cy="50" r="3.6" fill="#93c5fd"/><circle cx="15" cy="45" r="3.6" fill="#93c5fd"/><circle cx="20" cy="46" r="2.2" fill="#fde047"/>
+          <circle cx="50" cy="37" r="3.6" fill="#bae6fd"/><circle cx="55" cy="41" r="3.6" fill="#bae6fd"/><circle cx="53" cy="46" r="3.6" fill="#bae6fd"/><circle cx="47" cy="46" r="3.6" fill="#bae6fd"/><circle cx="45" cy="41" r="3.6" fill="#bae6fd"/><circle cx="50" cy="42" r="2.2" fill="#fde047"/>
+        </svg>`
+      },
+      {
+        name: 'Campanilla de lluvia',
+        note: 'Florece cuando el cielo está nublado y hace frío.',
+        svg: `<svg width="58" height="115" viewBox="0 0 65 125" fill="none">
+          <path d="M24 125 Q22 65 44 35" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M24 112 Q10 92 14 70 Q22 88 24 105" fill="#10b981"/>
+          <path d="M44 35 Q34 44 33 56 Q39 53 44 57 Q49 53 55 56 Q54 44 44 35 Z" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1"/>
+          <circle cx="44" cy="55" r="2.2" fill="#fde047"/>
+          <path d="M33 55 Q25 63 24 73 Q29 70 33 74 Q37 70 42 73 Q41 63 33 55 Z" fill="#bae6fd" stroke="#38bdf8" stroke-width="1"/>
+          <circle cx="33" cy="72" r="2" fill="#fde047"/>
+        </svg>`
+      },
+      {
+        name: 'Margarita de medianoche',
+        note: 'Sencilla, luminosa y sin necesidad de aparentar nada.',
+        svg: `<svg width="58" height="112" viewBox="0 0 64 120" fill="none">
+          <path d="M32 120 L32 45" stroke="#34d399" stroke-width="2.6" stroke-linecap="round"/>
+          <ellipse cx="23" cy="88" rx="8" ry="3.8" transform="rotate(-28 23 88)" fill="#10b981"/>
+          <ellipse cx="41" cy="78" rx="8" ry="3.8" transform="rotate(28 41 78)" fill="#059669"/>
+          <ellipse cx="32" cy="24" rx="4.2" ry="10" fill="#f8fafc"/>
+          <ellipse cx="32" cy="56" rx="4.2" ry="10" fill="#f8fafc"/>
+          <ellipse cx="16" cy="40" rx="10" ry="4.2" fill="#f8fafc"/>
+          <ellipse cx="48" cy="40" rx="10" ry="4.2" fill="#f8fafc"/>
+          <ellipse cx="21" cy="29" rx="4.2" ry="10" transform="rotate(-45 21 29)" fill="#e2e8f0"/>
+          <ellipse cx="43" cy="51" rx="4.2" ry="10" transform="rotate(-45 43 51)" fill="#e2e8f0"/>
+          <ellipse cx="43" cy="29" rx="4.2" ry="10" transform="rotate(45 43 29)" fill="#e2e8f0"/>
+          <ellipse cx="21" cy="51" rx="4.2" ry="10" transform="rotate(45 21 51)" fill="#e2e8f0"/>
+          <circle cx="32" cy="40" r="6.5" fill="#fbbf24"/>
+          <circle cx="32" cy="40" r="3.5" fill="#f59e0b"/>
+        </svg>`
+      }
     ];
+
     const gardenArea = document.getElementById('garden-area');
     const gardenPlaceholder = document.getElementById('garden-placeholder');
     const flowerNote = document.getElementById('flower-note');
@@ -624,21 +1208,59 @@
     gardenArea.addEventListener('click', (e) => {
       if (gardenPlaceholder) gardenPlaceholder.style.display = 'none';
       const rect = gardenArea.getBoundingClientRect();
-      const x = e.clientX - rect.left;
+      const x = Math.max(25, Math.min(rect.width - 25, e.clientX - rect.left));
       const flower = uniqueFlowers[Math.floor(Math.random() * uniqueFlowers.length)];
+      const scale = (0.85 + Math.random() * 0.28).toFixed(2);
+      const delay = (Math.random() * 1.5).toFixed(2);
 
       const el = document.createElement('div');
       el.className = 'flower-node';
       el.style.left = `${x}px`;
-      el.innerHTML = `
-        <div style="font-size: 2.3rem; line-height:1;">${flower.icon}</div>
-        <div style="width: 3px; height: ${35 + Math.random() * 45}px; background: #34d399; margin: 0 auto; border-radius: 2px;"></div>
-      `;
+      el.innerHTML = `<div class="flower-sway" style="animation-delay: -${delay}s; transform: scale(${scale});">${flower.svg}</div>`;
       gardenArea.appendChild(el);
       flowerNote.textContent = `${flower.name}: ${flower.note}`;
     });
 
-    // 6. Frasco de palabras bonitas sin motivo
+    // ==========================================
+    // 7. BOTÓN "MANTÉN PRESIONADO" PARA PROMESA
+    // ==========================================
+    const holdBtn = document.getElementById('hold-promise-btn');
+    const holdProgress = document.getElementById('hold-progress');
+    const promiseRevealed = document.getElementById('promise-revealed');
+    let holdTimer = null;
+    let progress = 0;
+
+    function startHold(e) {
+      e.preventDefault();
+      if (promiseRevealed.style.display === 'block') return;
+      clearInterval(holdTimer);
+      holdTimer = setInterval(() => {
+        progress += 6;
+        holdProgress.style.width = `${Math.min(100, progress)}%`;
+        if (progress >= 100) {
+          clearInterval(holdTimer);
+          holdBtn.style.display = 'none';
+          promiseRevealed.style.display = 'block';
+          if (navigator.vibrate) navigator.vibrate([50, 70, 100]);
+        }
+      }, 45);
+    }
+
+    function cancelHold() {
+      if (progress >= 100) return;
+      clearInterval(holdTimer);
+      progress = 0;
+      holdProgress.style.width = '0%';
+    }
+
+    holdBtn.addEventListener('pointerdown', startHold);
+    holdBtn.addEventListener('pointerup', cancelHold);
+    holdBtn.addEventListener('pointerleave', cancelHold);
+    holdBtn.addEventListener('pointercancel', cancelHold);
+
+    // ==========================================
+    // 8. FRASCO DE RECORDATORIOS SIN MOTIVO
+    // ==========================================
     const sweetNotes = [
       "No hace falta que pase nada especial para decirte que te amo con todo mi corazón.",
       "Tu forma de ver el mundo fuera de lo común es una de mis cosas favoritas de ti.",
