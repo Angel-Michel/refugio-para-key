@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Key | Lluvia, Café y Flores Únicas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-night: #0b1120;
+      --bg-card: rgba(17, 25, 46, 0.78);
+      --border-glass: rgba(196, 181, 253, 0.22);
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --accent-gold: #fbbf24;
+      --accent-lavender: #c4b5fd;
+      --accent-teal: #5eead4;
+      --hershey-cream: #f8fafc;
+      --hershey-cookie: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #1e293b 0%, #0b1120 65%, #060913 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    #rain-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 5rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      animation: fadeInDown 1s ease;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(196, 181, 253, 0.12);
+      border: 1px solid var(--border-glass);
+      color: var(--accent-lavender);
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff;
+      text-shadow: 0 4px 24px rgba(196, 181, 253, 0.25);
+    }
+
+    .subtitle {
+      max-width: 620px;
+      margin: 0.85rem auto 1.5rem;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .audio-btn {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(196, 181, 253, 0.2));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fef3c7;
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .audio-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(251, 191, 36, 0.22);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 1.65rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(196, 181, 253, 0.45);
+    }
+
+    .card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--accent-lavender);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p.hint {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 1.1rem;
+    }
+
+    /* Gato interactivo */
+    .cat-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.6);
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+
+    .cat-svg {
+      width: 140px;
+      height: 120px;
+      transition: transform 0.25s ease;
+    }
+
+    .cat-stage:active .cat-svg {
+      transform: scale(0.95);
+    }
+
+    .cat-bubble {
+      margin-top: 0.85rem;
+      text-align: center;
+      font-size: 0.92rem;
+      color: #fde68a;
+      min-height: 2.8em;
+    }
+
+    /* Mesa de antojos */
+    .treats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .treat-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: left;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .treat-item:hover {
+      background: rgba(51, 65, 85, 0.75);
+      border-color: var(--accent-gold);
+    }
+
+    .hershey-icon {
+      width: 42px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--hershey-cream);
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: inset 0 -2px 0 #cbd5e1;
+      overflow: hidden;
+    }
+
+    .hershey-icon::before {
+      content: '';
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: var(--hershey-cookie);
+      border-radius: 50%;
+      top: 6px;
+      left: 8px;
+      box-shadow: 12px 3px 0 var(--hershey-cookie), 22px -2px 0 var(--hershey-cookie),
+                  6px 12px 0 var(--hershey-cookie), 19px 11px 0 var(--hershey-cookie);
+    }
+
+    .treat-emoji {
+      font-size: 1.7rem;
+      width: 42px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .treat-info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .treat-info span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .treat-reveal {
+      margin-top: 0.9rem;
+      padding: 0.85rem;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 3px solid var(--accent-gold);
+      font-size: 0.9rem;
+      color: #fef3c7;
+      display: none;
+    }
+
+    /* Jardín sin rosas */
+    .garden-card {
+      grid-column: 1 / -1;
+    }
+
+    .garden-canvas-area {
+      position: relative;
+      height: 230px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.5) 0%, rgba(17, 34, 38, 0.85) 100%);
+      border: 1px dashed rgba(94, 234, 212, 0.35);
+      overflow: hidden;
+      cursor: crosshair;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .garden-placeholder {
+      pointer-events: none;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.92rem;
+      padding: 1rem;
+    }
+
+    .flower-node {
+      position: absolute;
+      bottom: 10px;
+      transform: translateX(-50%) scale(0);
+      animation: bloom 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .flower-note {
+      margin-top: 0.9rem;
+      text-align: center;
+      font-style: italic;
+      color: var(--accent-teal);
+      min-height: 1.6em;
+      font-size: 0.95rem;
+    }
+
+    /* Carta del alma */
+    .letter-card {
+      background: linear-gradient(145deg, rgba(24, 33, 58, 0.9), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 24px;
+      padding: 2.2rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .letter-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: #fde68a;
+      margin-bottom: 1rem;
+    }
+
+    .letter-body p {
+      margin-bottom: 1.1rem;
+      font-size: 1.03rem;
+      color: #f8fafc;
+    }
+
+    .letter-highlight {
+      padding: 1.1rem 1.3rem;
+      border-radius: 14px;
+      background: rgba(196, 181, 253, 0.1);
+      border-left: 3px solid var(--accent-lavender);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: #fff;
+      margin: 1.3rem 0;
+    }
+
+    /* Frasco de detalles espontáneos */
+    .jar-section {
+      text-align: center;
+    }
+
+    .jar-btn {
+      background: linear-gradient(135deg, #c4b5fd, #818cf8);
+      color: #0f172a;
+      border: none;
+      padding: 0.85rem 1.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .jar-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(129, 140, 248, 0.4);
+    }
+
+    .jar-paper {
+      max-width: 560px;
+      margin: 1.2rem auto 0;
+      padding: 1.15rem 1.4rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.98rem;
+      color: #e2e8f0;
+      min-height: 3.6em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes bloom {
+      to { transform: translateX(-50%) scale(1); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="rain-canvas"></canvas>
+
+  <main class="container">
+    <header>
+      <div class="badge">🌧️ Tarde fría • Cero clichés • 100% para ti</div>
+      <h1>Un Rincón Único para Key</h1>
+      <p class="subtitle">
+        Porque tú no sigues moldes ni modas repetidas, este lugar tampoco. Aquí no hay rosas ordinarias: hay lluvia tranquila, café caliente, un gato que ronronea y todo lo que siento por ti.
+      </p>
+      <button class="audio-btn" id="toggle-rain-audio">🎧 Encender sonido de lluvia suave</button>
+    </header>
+
+    <section class="grid">
+      <!-- Gato en la ventana -->
+      <article class="card">
+        <h2>🐾 Guardián de la Ventana</h2>
+        <p class="hint">Haz clic sobre el gatito para acariciarlo mientras cae la lluvia.</p>
+        <div class="cat-stage" id="cat-stage" title="Acariciar gatito">
+          <svg class="cat-svg" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cola -->
+            <path d="M145 125 C175 120, 180 85, 160 75" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+            <!-- Cuerpo -->
+            <ellipse cx="105" cy="115" rx="48" ry="32" fill="#334155"/>
+            <!-- Cabeza -->
+            <circle cx="72" cy="82" r="28" fill="#475569"/>
+            <!-- Orejas -->
+            <polygon points="48,66 52,38 70,58" fill="#475569"/>
+            <polygon points="96,66 92,38 74,58" fill="#475569"/>
+            <polygon points="52,63 55,44 67,58" fill="#f472b6" opacity="0.6"/>
+            <polygon points="92,63 89,44 77,58" fill="#f472b6" opacity="0.6"/>
+            <!-- Ojos cerrados felices -->
+            <path id="eye-left" d="M58 80 Q63 74 68 80" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+            <path id="eye-right" d="M77 80 Q82 74 87 80" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+            <!-- Nariz y bigotes -->
+            <polygon points="70,87 75,87 72.5,91" fill="#f472b6"/>
+            <line x1="36" y1="84" x2="54" y2="86" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="36" y1="91" x2="54" y2="90" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="91" y1="86" x2="109" y2="84" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="91" y1="90" x2="109" y2="91" stroke="#cbd5e1" stroke-width="1.5"/>
+          </svg>
+          <div class="cat-bubble" id="cat-bubble">
+            *Prrr...* Estoy esperando contigo a que disfrutes este día lluvioso, Key.
+          </div>
+        </div>
+      </article>
+
+      <!-- Antojos favoritos -->
+      <article class="card">
+        <h2>☕ Mesa para Dos en Día Frío</h2>
+        <p class="hint">Toca cada detalle que preparé pensando en lo que más disfrutas.</p>
+        <div class="treats-list">
+          <button class="treat-item" data-msg="Un Hershey's blanco con trocitos de galleta: dulce, diferente y con ese toque crujiente que lo hace imposible de confundir con cualquier otro chocolate.">
+            <div class="hershey-icon" aria-hidden="true"></div>
+            <div class="treat-info">
+              <strong>Hershey's Blanco con Galleta</strong>
+              <span>Cookies 'n' Creme recién abierto</span>
+            </div>
+          </button>
+
+          <button class="treat-item" data-msg="Una taza de café bien caliente para quitar el frío de las manos mientras escuchamos caer la lluvia sin ninguna prisa.">
+            <div class="treat-emoji">☕</div>
+            <div class="treat-info">
+              <strong>Café Caliente</strong>
+              <span>Aroma recién hecho para el frío</span>
+            </div>
+          </button>
+
+          <button class="treat-item" data-msg="Una rebanada suave de cheesecake, porque los pequeños antojos saben mejor cuando alguien los piensa especialmente para ti.">
+            <div class="treat-emoji">🍰</div>
+            <div class="treat-info">
+              <strong>Cheesecake</strong>
+              <span>Suave, cremoso y sin pretextos</span>
+            </div>
+          </button>
+        </div>
+        <div class="treat-reveal" id="treat-reveal"></div>
+      </article>
+
+      <!-- Jardín sin rosas -->
+      <article class="card garden-card">
+        <h2>🌿 Jardín Fuera de lo Común (Cero Rosas Permitidas)</h2>
+        <p class="hint">Haz clic en cualquier parte de la tierra húmeda para hacer brotar lirios azules, lavanda, nomeolvides y campanillas de lluvia.</p>
+        <div class="garden-canvas-area" id="garden-area">
+          <div class="garden-placeholder" id="garden-placeholder">
+            ✨ Toca aquí para plantar flores tan auténticas y únicas como tú ✨
+          </div>
+        </div>
+        <div class="flower-note" id="flower-note"></div>
+      </article>
+    </section>
+
+    <!-- Carta central -->
+    <section class="letter-card">
+      <h2>💌 Lo que mi corazón y mi alma quieren decirte, Key</h2>
+      <div class="letter-body">
+        <p>
+          No necesito una fecha marcada en el calendario ni seguir lo que todo el mundo hace para recordarte lo extraordinaria, importante y valiosa que eres para mí. Me encanta que seas auténtica, que no te conformes con lo común y que tengas tu propia esencia en cada pequeño detalle.
+        </p>
+        <div class="letter-highlight">
+          “Te amo con todo mi corazón, Key. Jamás pienso dejarte sola —ni hoy, ni en los días fríos, ni nunca—; siempre voy a estar contigo. Mi corazón te ama profundamente y mi alma te espera con calma, con fuerza y con todo lo que soy.”
+        </div>
+        <p>
+          Cuando el día esté nublado, cuando haga frío o simplemente cuando quieras sentirte acompañada sin necesidad de explicar nada, recuerda que aquí estoy: para escucharte, para cuidarte con pequeños detalles y para elegirte siempre, a nuestra propia manera.
+        </p>
+      </div>
+
+      <div class="jar-section">
+        <button class="jar-btn" id="jar-btn">✨ Sacar un recordatorio bonito sin motivo</button>
+        <div class="jar-paper" id="jar-paper">
+          Presiona el botón cada vez que quieras leer algo bonito solo porque sí.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 1. Lluvia animada en Canvas
+    const canvas = document.getElementById('rain-canvas');
+    const ctx = canvas.getContext('2d');
+    let drops = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 130; i++) {
+      drops.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        len: Math.random() * 18 + 10,
+        speed: Math.random() * 5 + 4,
+        opacity: Math.random() * 0.35 + 0.1
+      });
+    }
+
+    function drawRain() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = 'rgba(196, 181, 253, 0.35)';
+      ctx.lineWidth = 1.1;
+
+      for (const d of drops) {
+        ctx.globalAlpha = d.opacity;
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x - 2.5, d.y + d.len);
+        ctx.stroke();
+
+        d.y += d.speed;
+        d.x -= 0.6;
+        if (d.y > canvas.height) {
+          d.y = -20;
+          d.x = Math.random() * canvas.width;
+        }
+      }
+      requestAnimationFrame(drawRain);
+    }
+    drawRain();
+
+    // 2. Audio procedural de lluvia suave (Web Audio API)
+    let audioCtx = null;
+    let rainNode = null;
+    let isPlaying = false;
+    const audioBtn = document.getElementById('toggle-rain-audio');
+
+    audioBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const bufferSize = 2 * audioCtx.sampleRate;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + (0.02 * white)) / 1.02;
+          lastOut = output[i];
+          output[i] *= 0.35;
+        }
+        rainNode = audioCtx.createBufferSource();
+        rainNode.buffer = noiseBuffer;
+        rainNode.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 650;
+
+        rainNode.connect(filter);
+        filter.connect(audioCtx.destination);
+        rainNode.start(0);
+
+        isPlaying = true;
+        audioBtn.textContent = '🔇 Pausar sonido de lluvia';
+      } else {
+        if (rainNode) rainNode.stop();
+        if (audioCtx) audioCtx.close();
+        isPlaying = false;
+        audioBtn.textContent = '🎧 Encender sonido de lluvia suave';
+      }
+    });
+
+    // 3. Gato interactivo
+    const catMessages = [
+      "*Prrrr...* Dice que nunca te va a faltar compañía en los días fríos.",
+      "Miau 🐾: Eres lo más bonito y único que llegó a su vida.",
+      "*Ronroneo intenso* Nadie te ama con tanta fuerza y sinceridad.",
+      "🐾 Recordatorio felino: jamás vas a estar sola."
+    ];
+    let catIdx = 0;
+    document.getElementById('cat-stage').addEventListener('click', () => {
+      catIdx = (catIdx + 1) % catMessages.length;
+      document.getElementById('cat-bubble').textContent = catMessages[catIdx];
+    });
+
+    // 4. Mesa de antojos
+    const revealBox = document.getElementById('treat-reveal');
+    document.querySelectorAll('.treat-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        revealBox.style.display = 'block';
+        revealBox.textContent = btn.getAttribute('data-msg');
+      });
+    });
+
+    // 5. Jardín sin rosas
+    const uniqueFlowers = [
+      { icon: '🪻', name: 'Lavanda silvestre', note: 'Para traer calma en medio de cualquier tormenta.' },
+      { icon: '🪷', name: 'Lirio azul nocturno', note: 'Elegante y fuera de todo estándar, exactamente como tú.' },
+      { icon: '💠', name: 'Nomeolvides', note: 'Porque cada detalle tuyo se queda grabado en mi alma.' },
+      { icon: '🎐', name: 'Campanilla de lluvia', note: 'Florece cuando el cielo está nublado y hace frío.' },
+      { icon: '🌼', name: 'Margarita de medianoche', note: 'Sencilla, luminosa y sin necesidad de aparentar nada.' }
+    ];
+    const gardenArea = document.getElementById('garden-area');
+    const gardenPlaceholder = document.getElementById('garden-placeholder');
+    const flowerNote = document.getElementById('flower-note');
+
+    gardenArea.addEventListener('click', (e) => {
+      if (gardenPlaceholder) gardenPlaceholder.style.display = 'none';
+      const rect = gardenArea.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const flower = uniqueFlowers[Math.floor(Math.random() * uniqueFlowers.length)];
+
+      const el = document.createElement('div');
+      el.className = 'flower-node';
+      el.style.left = `${x}px`;
+      el.innerHTML = `
+        <div style="font-size: 2.3rem; line-height:1;">${flower.icon}</div>
+        <div style="width: 3px; height: ${35 + Math.random() * 45}px; background: #34d399; margin: 0 auto; border-radius: 2px;"></div>
+      `;
+      gardenArea.appendChild(el);
+      flowerNote.textContent = `${flower.name}: ${flower.note}`;
+    });
+
+    // 6. Frasco de palabras bonitas sin motivo
+    const sweetNotes = [
+      "No hace falta que pase nada especial para decirte que te amo con todo mi corazón.",
+      "Tu forma de ver el mundo fuera de lo común es una de mis cosas favoritas de ti.",
+      "Siempre voy a estar ahí para ti, en los días soleados y todavía más en los días de lluvia.",
+      "Eres increíblemente valiosa; nunca dejes que nadie te haga dudar de lo mucho que significas.",
+      "Mi alma te espera con paciencia y mi corazón te elige hoy y siempre.",
+      "Si el mundo se vuelve ruidoso, siempre tendrás un lugar tranquilo conmigo, un café caliente y alguien que te cuida."
+    ];
+    let noteIdx = -1;
+    document.getElementById('jar-btn').addEventListener('click', () => {
+      noteIdx = (noteIdx + 1) % sweetNotes.length;
+      document.getElementById('jar-paper').textContent = `“${sweetNotes[noteIdx]}”`;
+    });
+  </script>
+</body>
+</html>
